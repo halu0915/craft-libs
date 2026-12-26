@@ -1180,10 +1180,6 @@ mod native {
         }
     }
 
-    /// The DWG dimension flags byte. Its bit 1 is DXF group 70's bit 32 (ODA DWG specification,
-    /// common dimension data), which acadrust keeps no copy of from DXF: it is set here as
-    /// CADCraft's DXF writer always sets it (#1094). Bit 0, the opposite of group 70's bit 128,
-    /// acadrust 0.6.6 reads and writes itself.
     /// A polygonal wipeout's clip boundary as each format keeps it: a DXF repeats the first
     /// vertex at the end (CADCraft's writer does, as other programs' DXF does), a DWG keeps each
     /// vertex once (AutoCAD's own DWG wipeouts store four corners for a rectangle, the reader
@@ -1212,6 +1208,10 @@ mod native {
         }
     }
 
+    /// The DWG dimension flags byte. Its bit 1 is DXF group 70's bit 32 (ODA DWG specification,
+    /// common dimension data), which acadrust keeps no copy of from DXF: it is set here as
+    /// CADCraft's DXF writer always sets it (#1094). Bit 0, the opposite of group 70's bit 128,
+    /// acadrust 0.6.6 reads and writes itself.
     fn dimension_flags(doc: &mut acadrust::CadDocument) {
         for e in doc.entities_mut() {
             let acadrust::entities::EntityType::Dimension(d) = e else { continue };
